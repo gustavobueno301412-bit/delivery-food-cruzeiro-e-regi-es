@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery Food 🛵</title>
+    <style>
+        :root { --primary: #ff4500; }
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f8f8f8; margin: 0; padding-bottom: 90px; }
+        .header { padding: 15px; text-align: center; font-weight: bold; color: white; font-size: 20px; background: #ff4500; }
+        .banner { width: 95%; margin: 10px auto; height: 150px; background: #ddd; border-radius: 15px; background-size: cover; background-position: center; transition: background-image 0.5s ease-in-out; }
+        .search-container { padding: 10px 15px; }
+        #campoBusca { width: 100%; padding: 12px; border-radius: 20px; border: 1px solid #ddd; box-sizing: border-box; }
+        .categories { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 15px 15px 15px; justify-content: center; }
+        .cat-btn { padding: 8px 10px; background: white; border: 1px solid #ff4500; border-radius: 12px; color: #ff4500; font-size: 12px; cursor: pointer; flex: 1 1 20%; display: flex; flex-direction: column; align-items: center; }
+        .cat-btn.ativa { background: var(--primary); color: white; }
+        .grid { display: flex; flex-direction: column; gap: 15px; padding: 15px; }
+        .card { background: white; padding: 15px; border-radius: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); display: flex; align-items: center; gap: 15px; text-decoration: none; color: inherit; }
+        .card img { width: 90px; height: 90px; border-radius: 10px; object-fit: cover; }
+        .card-info h3 { margin: 0; font-size: 17px; }
+        .card-info p { margin: 3px 0; font-size: 13px; color: #666; }
+        .btn-anuncie-float { position: fixed; bottom: 30px; right: 20px; background: var(--primary); color: white; border: none; padding: 15px 25px; border-radius: 30px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); font-weight: bold; cursor: pointer; z-index: 100; }
+        .btn-denuncie-float {
+            position: fixed;
+            bottom: 90px !important;
+            right: 20px;
+            background-color: red !important;
+            color: white !important;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 1000;
+        }
+
+        .footer-termos { text-align: center; padding: 20px; font-size: 11px; color: #888; }
+        .link-termos { color: #ff4500; text-decoration: underline; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div class="header">Delivery Food 🛵</div>
+    <div class="banner" id="bannerContainer"></div>
+   
+    <div class="search-container">
+        <input type="text" id="campoBusca" onkeyup="filtrar()" placeholder="🔍 Buscar nome, produto, bairro ou cidade...">
+    </div>
+
+    <div class="categories">
+        <button class="cat-btn ativa" onclick="filtrarCategoria(this, 'Todos')">🏠 Todos</button>
+        <button class="cat-btn" onclick="filtrarCategoria(this, 'Lanches')">🍔 Lanches</button>
+        <button class="cat-btn" onclick="filtrarCategoria(this, 'Pizzas')">🍕 Pizzas</button>
+        <button class="cat-btn" onclick="filtrarCategoria(this, 'Açaís')">🍧 Açaís</button>
+        <button class="cat-btn" onclick="filtrarCategoria(this, 'Salgados')">🥟 Salgados</button>
+        <button class="cat-btn" onclick="filtrarCategoria(this, 'Marmitas')">🍱 Marmitas</button>
+        <button class="cat-btn" onclick="filtrarCategoria(this, 'Doces')">🍩 Doces</button>
+        <button class="cat-btn" onclick="filtrarCategoria(this, 'Outros')">📦 Outros</button>
+    </div>
+
+    <div class="grid" id="appGrid"></div>
+
+    <button class="btn-anuncie-float" onclick="window.open('https://wa.me/5512992448264?text=Olá,%20tenho%20interesse%20em%20anunciar%20na%20plataforma%20por%20R$%2050%20mensais.', '_blank')">📢 Anuncie Aqui</button>
+   
+    <button class="btn-denuncie-float" onclick="window.open('https://wa.me/5512992448264?text=Olá,%20gostaria%20de%20fazer%20uma%20denúncia%20ou%20reclamação.%20Qual%20o%20motivo?%20Estou%20entrando%20em%20contato%20sobre:', '_blank')">⚠️ Denuncie Aqui</button>
+   
+    <div class="footer-termos">
+        Bueno Software - Delivery Food © 2026.<br>
+        <span class="link-termos" onclick="alert('⚠️ TERMOS DE USO: Este aplicativo é um intermediador de anúncios. Não nos responsabilizamos por entregas, qualidade dos produtos ou transações financeiras. A responsabilidade é exclusiva do estabelecimento comercial.')">Ver Termos de Uso</span>
+    </div>
+
+    <script>
+        const URL_CADASTROS = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT0zsCTBm8ELnIYlwWGQYgxVwWra8UisegHVcw9d5S8gjeanaE9HnC2Yz-e_o4py9Yki_a1YhBHQX6K/pub?gid=0&single=true&output=csv";
+        const URL_BANNERS = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT0zsCTBm8ELnIYlwWGQYgxVwWra8UisegHVcw9d5S8gjeanaE9HnC2Yz-e_o4py9Yki_a1YhBHQX6K/pub?gid=454665664&single=true&output=csv";
+
+        let BANNERS = [];
+        let CADASTROS = [];
+
+        async function carregarDados() {
+            const resB = await fetch(URL_BANNERS);
+            const csvB = await resB.text();
+            BANNERS = csvB.split('\n').slice(1).map(row => row.split(',')[1]).filter(Boolean);
+
+            const resC = await fetch(URL_CADASTROS);
+            const csvC = await resC.text();
+           
+            CADASTROS = csvC.split('\n').slice(1).map(row => {
+                const cols = row.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/);
+                return {
+                    nome: cols[0],
+                    categoria: cols[1],
+                    endereco: cols[2],
+                    img: cols[3],
+                    link: cols[4],
+                    abertura: cols[5],
+                    fechamento: cols[6],
+                    plantao: cols[7]
+                };
+            }).filter(item => item.nome);
+
+            renderizar([...CADASTROS].sort(() => 0.5 - Math.random()));
+            rotacionarBanner();
+        }
+
+        let indiceBanner = 0;
+        function rotacionarBanner() {
+            const containerBanner = document.getElementById('bannerContainer');
+            if (BANNERS.length > 0) {
+                containerBanner.style.backgroundImage = `url('${BANNERS[indiceBanner].trim()}')`;
+                indiceBanner = (indiceBanner + 1) % BANNERS.length;
+            }
+            setTimeout(rotacionarBanner, 3000);
+        }
+
+        function renderizar(lista) {
+            const grid = document.getElementById('appGrid');
+            grid.innerHTML = '';
+            lista.forEach(item => {
+                const card = document.createElement('a');
+                card.className = 'card';
+                card.href = item.link;
+                card.target = "_blank";
+                card.dataset.categoria = item.categoria;
+               
+                let tagPlantao = (item.plantao && item.plantao.trim().toUpperCase() === "SIM")
+                    ? `<div style="color: #d32f2f; font-weight: bold; font-size: 11px; margin-top: 5px;">⚠️ Plantão Hoje</div>`
+                    : "";
+
+                card.innerHTML = `
+                    <img src="${item.img}" alt="${item.nome}">
+                    <div class="card-info">
+                        <h3>${item.nome}</h3>
+                        <p>${item.categoria}</p>
+                        <div style="font-size: 11px; color: #555;">📍 ${item.endereco}</div>
+                        <div style="font-size: 11px; color: #333;">${item.abertura} ${item.fechamento}</div>
+                        ${tagPlantao}
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filtrar() {
+            let input = document.getElementById('campoBusca').value.toLowerCase();
+            document.querySelectorAll('.card').forEach(card => {
+                card.style.display = card.innerText.toLowerCase().includes(input) ? "flex" : "none";
+            });
+        }
+
+        function filtrarCategoria(btn, cat) {
+            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('ativa'));
+            btn.classList.add('ativa');
+            document.querySelectorAll('.card').forEach(card => {
+                card.style.display = (cat === 'Todos' || card.dataset.categoria === cat) ? "flex" : "none";
+            });
+        }
+
+        window.onload = carregarDados;
+    </script>
+</body>
+</html>
+
+ 
