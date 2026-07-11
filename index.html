@@ -3,11 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Delivery Food 🛵</title>
+    <title>🛵 Delivery Food 🍔</title>
     <style>
         :root { --primary: #ff4500; }
         body { font-family: 'Segoe UI', sans-serif; background-color: #f8f8f8; margin: 0; padding-bottom: 90px; }
-        .header { padding: 15px; text-align: center; font-weight: bold; color: white; font-size: 20px; background: #ff4500; }
+        .header { padding: 15px; text-align: center; font-weight: bold; color: white; font-size: 20px; background: #ff4500; overflow: hidden; white-space: nowrap; }
+        .header marquee { width: 100%; }
         .banner { width: 95%; margin: 10px auto; height: 150px; background: #ddd; border-radius: 15px; background-size: cover; background-position: center; transition: background-image 0.5s ease-in-out; }
         .search-container { padding: 10px 15px; }
         #campoBusca { width: 100%; padding: 12px; border-radius: 20px; border: 1px solid #ddd; box-sizing: border-box; }
@@ -41,11 +42,14 @@
 </head>
 <body>
 
-    <div class="header">Delivery Food 🛵</div>
+    <div class="header">
+        <marquee scrollamount="6">🛵 Delivery Food 🍔 &nbsp;&nbsp; | &nbsp;&nbsp; Bueno Software 🖥️🖱️ &nbsp;&nbsp; | &nbsp;&nbsp; Aplicativo Delivery de Cruzeiro ❤️ &nbsp;&nbsp; | &nbsp;&nbsp; Feito por Cruzeirense para o Cruzeirense 🙋🏻‍♂️ &nbsp;&nbsp; | &nbsp;&nbsp; Anuncie aqui 📢 &nbsp;&nbsp; | &nbsp;&nbsp; Apenas R$ 50,00 mensais 😯 &nbsp;&nbsp; | &nbsp;&nbsp; E você ganha um aplicativo delivery personalizado 😃 &nbsp;&nbsp; | &nbsp;&nbsp; 🛵🍔🍕🍗🍖🍟🍿🍰🍫🍨🍧🍣🍅🧀🥚🧋🍾🍩🍮🎂🥟🥩🌭🍞🥡🍡🍱🍜🍺🥪</marquee>
+    </div>
+   
     <div class="banner" id="bannerContainer"></div>
    
     <div class="search-container">
-        <input type="text" id="campoBusca" onkeyup="filtrar()" placeholder="🔍 Buscar nome, produto, bairro ou cidade...">
+        <input type="text" id="campoBusca" onkeyup="filtrar()" placeholder="🔍 Buscar nome, categoria, bairro ou cidade...">
     </div>
 
     <div class="categories">
