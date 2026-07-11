@@ -7,8 +7,11 @@
     <style>
         :root { --primary: #ff4500; }
         body { font-family: 'Segoe UI', sans-serif; background-color: #f8f8f8; margin: 0; padding-bottom: 90px; }
-        .header { padding: 15px; text-align: center; font-weight: bold; color: white; font-size: 20px; background: #ff4500; overflow: hidden; white-space: nowrap; }
-        .header marquee { width: 100%; }
+       
+        /* Ajustado: padding reduzido e tamanho da fonte igual ao botão */
+        .header { padding: 10px; text-align: center; font-weight: bold; color: white; font-size: 15px; background: #ff4500; overflow: hidden; white-space: nowrap; }
+        .header marquee { width: 90%; margin: 0 auto; display: block; }
+       
         .banner { width: 95%; margin: 10px auto; height: 150px; background: #ddd; border-radius: 15px; background-size: cover; background-position: center; transition: background-image 0.5s ease-in-out; }
         .search-container { padding: 10px 15px; }
         #campoBusca { width: 100%; padding: 12px; border-radius: 20px; border: 1px solid #ddd; box-sizing: border-box; }
@@ -45,9 +48,9 @@
     <div class="header">
         <marquee scrollamount="6">🛵 Delivery Food 🍔 &nbsp;&nbsp; | &nbsp;&nbsp; Bueno Software 🖥️🖱️ &nbsp;&nbsp; | &nbsp;&nbsp; Aplicativo Delivery de Cruzeiro 💙 &nbsp;&nbsp; | &nbsp;&nbsp; Feito por Cruzeirense para o Cruzeirense 🙋🏻‍♂️ &nbsp;&nbsp; | &nbsp;&nbsp; Anuncie aqui 📢 &nbsp;&nbsp; | &nbsp;&nbsp; Apenas R$ 50,00 mensais 😯 &nbsp;&nbsp; | &nbsp;&nbsp; E você ganha um aplicativo delivery personalizado 😃 &nbsp;&nbsp; | &nbsp;&nbsp; 🛵🍔🍕🍗🍖🍟🍿🍰🍫🍨🍧🍣🍅🧀🥚🧋🍾🍩🍮🎂🥟🥩🌭🍞🥡🍡🍱🍜🍺🥪🐟</marquee>
     </div>
-   
+  
     <div class="banner" id="bannerContainer"></div>
-   
+  
     <div class="search-container">
         <input type="text" id="campoBusca" onkeyup="filtrar()" placeholder="🔍 Buscar nome, categoria, bairro ou cidade...">
     </div>
@@ -66,9 +69,9 @@
     <div class="grid" id="appGrid"></div>
 
     <button class="btn-anuncie-float" onclick="window.open('https://wa.me/5512992448264?text=Olá,%20tenho%20interesse%20em%20anunciar%20na%20plataforma%20por%20R$%2050%20mensais.', '_blank')">📢 Anuncie Aqui</button>
-   
+  
     <button class="btn-denuncie-float" onclick="window.open('https://wa.me/5512992448264?text=Olá,%20gostaria%20de%20fazer%20uma%20denúncia%20ou%20reclamação.%20Qual%20o%20motivo?%20Estou%20entrando%20em%20contato%20sobre:', '_blank')">⚠️ Denuncie Aqui</button>
-   
+  
     <div class="footer-termos">
         Bueno Software - Delivery Food © 2026.<br>
         <span class="link-termos" onclick="alert('⚠️ TERMOS DE USO: Este aplicativo é um intermediador de anúncios. Não nos responsabilizamos por entregas, qualidade dos produtos ou transações financeiras. A responsabilidade é exclusiva do estabelecimento comercial.')">Ver Termos de Uso</span>
